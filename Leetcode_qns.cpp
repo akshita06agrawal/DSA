@@ -3227,3 +3227,55 @@ public:
         return dp;        
     }
 };
+
+
+
+
+
+// 693. Binary Number with Alternating Bits
+// Example 1:
+// Input: n = 5
+// Output: true
+class Solution {
+public:
+    bool hasAlternatingBits(int n) {
+        while(n>0){
+            int curr = n & 1;
+            int next = (n>>1) & 1;
+            if(n>0 && curr == next){
+                return false;
+            }
+            n = n>>1;
+        }
+        return true;
+    }
+};
+
+
+
+
+
+
+
+// 78. Subsets
+// Example 1:
+// Input: nums = [1,2,3]
+// Output: [[],[1],[2],[1,2],[3],[1,3
+class Solution {
+public:
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector<vector<int>> ans;
+        int n = nums.size();
+ 
+        for(int mask=0; mask<(1<<n); mask++){
+            vector<int> currSubset;
+            for(int i=0; i<n; i++){
+                if(mask & (1<<i)){
+                    currSubset.push_back(nums[i]);
+                }
+            }
+            ans.push_back(currSubset);
+        }
+        return ans;
+    }
+};
