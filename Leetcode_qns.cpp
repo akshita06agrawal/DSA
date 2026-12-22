@@ -3470,3 +3470,35 @@ public:
         return false;
     }
 };
+
+
+
+
+//1791. Find center of star graph
+class Solution {
+public:
+    int findCenter(vector<vector<int>>& edges) {
+        set<int> nodes;
+
+        for(int i = 0; i < edges.size(); i++) {
+            nodes.insert(edges[i][0]);
+            nodes.insert(edges[i][1]);
+        }
+        
+        int n = nodes.size();
+
+        vector<int> outDegree(n+1);
+
+        for (int i=0; i < edges.size(); i++) {
+            outDegree[edges[i][0]]++;
+            outDegree[edges[i][1]]++;
+        }
+
+        for (int i = 1; i < n+1; i++) {
+            if (outDegree[i] == n-1) {
+                return i;
+            }
+        }
+        return -1;
+    }
+};
